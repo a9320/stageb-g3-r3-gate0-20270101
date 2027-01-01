@@ -1,0 +1,6 @@
+script=ic27-tmp/g3-r3-20270101/_gate0-helper/wsl_step3_keepalive.sh
+bytes=425
+sha256=4a19fe301024ee09d373d073e707d8a876799060043577edf7512e1f328b09f0
+mtime=2027-01-01 13:21:34.015947 +08:00
+invocation=MSYS_NO_PATHCONV=1 wsl -d bench-pilot-disposable -e bash "/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/_gate0-helper/wsl_step3_keepalive.sh" > ".../00-precheck/gate0-env-normalize/03-keepalive-identify.txt" 2>&1
+invoked_by=ZCode main session, Gate 0 step ③, 2027-01-01 13:21:4x +08:00
