@@ -1,0 +1,13 @@
+== Gate 0 step 2: start new run Windows budget monitor ==
+ts=2027-01-01T13:20:32.404991+08:00
+state_json={"ts": "2027-01-01T13:20:32.359691+08:00", "pid": 23164, "proc_start_utc_filetime": 134432544319860552, "sample_index": 0, "status": "OK", "total_allocation_bytes": 3362977608, "files_count": 12}
+first_sample_age_s=0.05 fresh_le_10s=True
+process:
+Id          : 23164
+ProcessName : python
+Path        : D:\python\python3.12.10\python.exe
+StartTime   : 2027/1/1 13:20:31
+
+
+
+D:\python\python3.12.10\python.exe "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g1-20261230\scripts\g1e_budget_monitor.py" --root E:\bench-pilot-20261227 --interval 5 --log "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g3-r3-20270101\08-budget\budget_samples.jsonl" --state "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g3-r3-20270101\08-budget\budget_state.json"
