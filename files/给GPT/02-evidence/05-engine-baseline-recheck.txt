@@ -1,0 +1,23 @@
+== Gate 0 step 5: Docker Engine baseline recheck (expected stop+masked, no drop-in; r2 Gate 0 already cleaned) ==
+2027-01-01T13:22:32+0800
+-- is-active --
+inactive
+inactive
+inactive
+-- is-enabled --
+masked
+masked
+masked
+-- drop-in path --
+ls: cannot access '/etc/systemd/system/docker.service.d/10-g3-proxy.conf': No such file or directory
+-- drop-in dir --
+ls: cannot access '/etc/systemd/system/docker.service.d': No such file or directory
+-- ps dockerd/containerd --
+none
+-- docker info --
+docker_info_rc=1
+-- G1 baseline compare (dir absent) --
+baseline_compare=MATCH_G1_BASELINE_dir_absent
+-- G3 proxy file sha (read-only; Gate 0 does not start proxy) --
+de4e6357b9156508c425c01f9cb585f5975de6fd69fea5787690ab462b5481ae  /root/g3/g3_allowlist_proxy.py
+== step 5 done ==
