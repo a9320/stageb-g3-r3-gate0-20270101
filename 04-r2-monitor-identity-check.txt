@@ -1,0 +1,5 @@
+== Gate 0 step 4(a): r2 budget monitor status recheck (PID 18552) ==
+ts=2027-01-01T13:21:58+08:00
+PID18552=NOT_FOUND
+G1E_PYTHON_MATCH pid=23164 name=python.exe cmdline=D:\python\python3.12.10\python.exe "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g1-20261230\scripts\g1e_budget_monitor.py" --root E:\bench-pilot-20261227 --interval 5 --log "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g3-r3-20270101\08-budget\budget_samples.jsonl" --state "D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g3-r3-20270101\08-budget\budget_state.json"
+interpretation: PID 18552=NOT_FOUND => r2 monitor process absent. The single g1e_budget_monitor python process (pid 23164) is the NEW r3 monitor started at Gate 0 step 2 (--log/--state -> ic27-tmp/g3-r3-20270101/08-budget/), not an r2 process; no process references r2 EV.
