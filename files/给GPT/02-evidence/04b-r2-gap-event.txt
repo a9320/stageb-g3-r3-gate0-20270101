@@ -1,0 +1,39 @@
+== Gate 0 step 4(b): r2 BUDGET_MONITOR_GAP.json (new independent file; GPT121 问题①) ==
+ts=2027-01-01T13:22:14+08:00
+file=ic27-tmp/g3-r2-20261231/08-budget/BUDGET_MONITOR_GAP.json (NEW; not existed before)
+bytes=1533 sha256=552d8b0a213171632f9eccc86db6e04080f3b2fa4e2054f4215a3d3ffa6c2a30
+-- content --
+{
+  "event": "BUDGET_MONITOR_GAP",
+  "type": "BUDGET_MONITOR_GAP",
+  "run_id": "g3-r2-20261231",
+  "last_sample_ts": "2026-12-31T23:21:09.344735+08:00",
+  "last_sample_index": 875,
+  "last_sample_pid": 18552,
+  "monitor_process_start_utc_filetime": 134431996576110310,
+  "monitor_process_start_utc_filetime_note": "来源=旧 r2 监控进程身份记录 proc_start_utc_filetime；非样本采样时间，不得记作 last_sample_FILETIME",
+  "windows_last_boot_up_time": "2027-01-01 11:57:37",
+  "discovered_at": "2027-01-01T12:21:08+08:00",
+  "gap_window_start_note": "last_sample_ts 之后（起点按最后有效样本之后界定；停止时刻未知，未被证据确定）",
+  "gap_window_end": "2027-01-01T12:21:08+08:00",
+  "gap_note": "断采窗口含宿主关机/重启时段；精确停止时刻未知",
+  "reason": "宿主重启后原监控进程终止且未自动恢复",
+  "evidence": [
+    {
+      "path": "ic27-tmp/g3-r2-20261231/08-budget/budget_samples.jsonl",
+      "bytes": 359050,
+      "sha256": "72675e026cbbdc8cea91bef5d2b1821293170e1e796919d08ad166f4f8818481"
+    },
+    {
+      "path": "ic27-tmp/g3-r2-20261231/08-budget/budget_state.json",
+      "bytes": 197,
+      "sha256": "6eb7d4dd985440033d1e4e61debfd397a7b04c736589d2cc1de45a253d486271"
+    }
+  ],
+  "ruling": "该 run 的 S-4 与验收⑫ 不得 PASS",
+  "ruling_ref": "GPT建议121",
+  "recorded_at": "2027-01-01T13:22:14+08:00",
+  "recorded_by": "ZCode Gate 0 ④(b) (r3 Gate 0 g3-r3-20270101; v1.2 FINAL §3.8)"
+}
+-- end content --
+pre_existing_files=78 unchanged=True added=['08-budget/BUDGET_MONITOR_GAP.json']
