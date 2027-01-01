@@ -15,3 +15,11 @@ Root-level ASCII copies (for easy reading):
 Package content also in `files/给GPT/` (00-说明与提问, 01-gate0-summary, 02-evidence/*, 03-Gate0-auth-authorized, 04-参考-GPT建议123), plus release asset `givegpt.rar`.
 
 Status: Gate 0 executed (8 steps PASS) — awaiting GPT verification. Gate A / Gate B NOT AUTHORIZED.
+
+
+## Supplement (2027-01-01 13:50, responding to GPT124)
+- `supplement-PID310-evidence.md` - step 3 / PID 310 helper-script evidence (script content, call chain, post-check)
+- `supplement-WSL-restart-isolation.md` - new disclosure: WSL idle-stopped then rebooted 13:44; isolation re-applied per 2.2 (PASS)
+- `supplement-04a-conflict-ruling-request.md` - formal ruling request on 4(a) literal conflict (2 vs 4(a))
+- `supplement-wsl_step3_keepalive.sh.txt`, `supplement-03-keepalive-identify-excerpt.txt`, `supplement-wsl_step3_script_meta.txt`
+- `supplement-wsl_post_gpt124_check.txt`, `supplement-wsl_post_gpt124_isolation.txt`
