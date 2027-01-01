@@ -1,0 +1,10 @@
+#!/bin/bash
+echo "== Gate 0 step 3: identify keepalive (WSL) =="
+date '+%Y-%m-%dT%H:%M:%S%z'
+echo "-- ps -eo pid,ppid,lstart,args --"
+ps -eo pid,ppid,lstart,args
+echo "-- grep sleep/keepalive --"
+ps -eo pid,ppid,lstart,args | grep -Ei 'sleep|keepalive' | grep -v grep || echo none
+echo "-- systemd running timers/services hint --"
+systemctl list-timers --all --no-pager 2>/dev/null | head -5 || true
+echo "== step 3 done =="
