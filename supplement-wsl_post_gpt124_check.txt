@@ -1,0 +1,64 @@
+== supplementary read-only check (after GPT124) ==
+2027-01-01T13:44:16+0800
+ 13:44:16 up 0 min,  1 user,  load average: 0.00, 0.00, 0.00
+         system boot  2027-01-01 13:44
+-- ps (pid,ppid,lstart,args) --
+    PID    PPID                  STARTED COMMAND
+      1       0 Fri Jan  1 13:44:12 2027 /sbin/init
+      2       1 Fri Jan  1 13:44:12 2027 /init
+      9       2 Fri Jan  1 13:44:13 2027 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+     60       1 Fri Jan  1 13:44:13 2027 /usr/lib/systemd/systemd-journald
+     96       1 Fri Jan  1 13:44:13 2027 /usr/lib/systemd/systemd-udevd
+    105      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    107      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    108      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    109      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    110      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    111      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    112      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    113      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    114      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    115      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    116      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    117      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    118      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    119      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    120      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    121      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    122      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    123      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    124      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    125      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    126      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    127      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    131      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    132      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    135      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    137      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    138      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    139      96 Fri Jan  1 13:44:13 2027 (udev-worker)
+    150       1 Fri Jan  1 13:44:13 2027 /usr/lib/systemd/systemd-resolved
+    151       1 Fri Jan  1 13:44:13 2027 /usr/lib/systemd/systemd-timesyncd
+    190       1 Fri Jan  1 13:44:14 2027 /usr/lib/systemd/systemd-logind
+    192       1 Fri Jan  1 13:44:14 2027 /usr/sbin/cron -f -P
+    193       1 Fri Jan  1 13:44:14 2027 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    199       1 Fri Jan  1 13:44:14 2027 /usr/lib/snapd/snapd
+    200       1 Fri Jan  1 13:44:14 2027 /usr/libexec/wsl-pro-service -vv
+    206       1 Fri Jan  1 13:44:14 2027 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+    209       1 Fri Jan  1 13:44:14 2027 /usr/sbin/rsyslogd -n -iNONE
+    267       1 Fri Jan  1 13:44:14 2027 /usr/lib/systemd/systemd-timedated
+    277       1 Fri Jan  1 13:44:15 2027 /sbin/agetty -o -p -- \u --noclear --keep-baud - 115200,38400,9600 vt220
+    280       1 Fri Jan  1 13:44:15 2027 /sbin/agetty -o -p -- \u --noclear - linux
+    321       2 Fri Jan  1 13:44:15 2027 /init
+    322     321 Fri Jan  1 13:44:15 2027 /init
+    323     322 Fri Jan  1 13:44:15 2027 bash -c echo "== supplementary read-only check (after GPT124) =="; date "+%Y-%m-%dT%H:%M:%S%z"; uptime; who -b; echo "-- ps (pid,ppid,lstart,args) --"; ps -eo pid,ppid,lstart,args; echo "-- grep sleep|keepalive --"; ps -eo pid,ppid,lstart,args | grep -Ei "sleep|keepalive" | grep -v grep || echo none; echo "-- pid 310 --"; ps -p 310 -o pid,ppid,lstart,args 2>&1 || true; echo "== done =="
+    324       2 Fri Jan  1 13:44:15 2027 /bin/login -f
+    365       1 Fri Jan  1 13:44:15 2027 /usr/lib/systemd/systemd --user
+    366     365 Fri Jan  1 13:44:15 2027 (sd-pam)
+    388     324 Fri Jan  1 13:44:16 2027 -bash
+    413     323 Fri Jan  1 13:44:16 2027 ps -eo pid,ppid,lstart,args
+-- grep sleep|keepalive --
+none
+-- pid 310 --
+    PID    PPID                  STARTED COMMAND
+== done ==
