@@ -1,0 +1,65 @@
+== Gate 0 step 3: identify keepalive (WSL) ==
+2027-01-01T13:21:46+0800
+-- ps -eo pid,ppid,lstart,args --
+    PID    PPID                  STARTED COMMAND
+      1       0 Fri Jan  1 13:21:43 2027 /sbin/init
+      2       1 Fri Jan  1 13:21:43 2027 /init
+      9       2 Fri Jan  1 13:21:44 2027 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+     60       1 Fri Jan  1 13:21:44 2027 /usr/lib/systemd/systemd-journald
+     98       1 Fri Jan  1 13:21:44 2027 /usr/lib/systemd/systemd-udevd
+    104       1 Fri Jan  1 13:21:44 2027 /usr/lib/systemd/systemd-resolved
+    105       1 Fri Jan  1 13:21:44 2027 /usr/lib/systemd/systemd-timesyncd
+    109      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    110      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    111      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    112      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    113      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    114      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    115      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    116      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    117      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    118      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    119      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    120      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    121      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    122      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    123      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    124      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    125      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    131      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    132      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    133      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    135      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    136      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    137      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    138      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    140      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    141      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    142      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    143      98 Fri Jan  1 13:21:44 2027 (udev-worker)
+    184       1 Fri Jan  1 13:21:44 2027 /usr/lib/systemd/systemd-logind
+    186       1 Fri Jan  1 13:21:44 2027 /usr/sbin/cron -f -P
+    187       1 Fri Jan  1 13:21:44 2027 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    193       1 Fri Jan  1 13:21:44 2027 /usr/lib/snapd/snapd
+    209       1 Fri Jan  1 13:21:44 2027 /usr/sbin/rsyslogd -n -iNONE
+    211       1 Fri Jan  1 13:21:44 2027 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+    254       1 Fri Jan  1 13:21:44 2027 /usr/lib/systemd/systemd-timedated
+    267       1 Fri Jan  1 13:21:45 2027 /sbin/agetty -o -p -- \u --noclear --keep-baud - 115200,38400,9600 vt220
+    270       1 Fri Jan  1 13:21:45 2027 /sbin/agetty -o -p -- \u --noclear - linux
+    308       2 Fri Jan  1 13:21:45 2027 /init
+    309     308 Fri Jan  1 13:21:45 2027 /init
+    310     309 Fri Jan  1 13:21:45 2027 bash /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/_gate0-helper/wsl_step3_keepalive.sh
+    311       2 Fri Jan  1 13:21:45 2027 /bin/login -f
+    341       1 Fri Jan  1 13:21:45 2027 /usr/lib/systemd/systemd --user
+    342     341 Fri Jan  1 13:21:45 2027 (sd-pam)
+    364     311 Fri Jan  1 13:21:45 2027 -bash
+    387     310 Fri Jan  1 13:21:45 2027 ps -eo pid,ppid,lstart,args
+-- grep sleep/keepalive --
+    310     309 Fri Jan  1 13:21:45 2027 bash /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/_gate0-helper/wsl_step3_keepalive.sh
+-- systemd running timers/services hint --
+NEXT                             LEFT LAST                        PASSED UNIT                         ACTIVATES
+Fri 2027-01-01 13:36:44 CST     14min -                                - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Fri 2027-01-01 13:49:54 CST     28min Thu 2026-12-31 22:08:46 CST      - apt-daily.timer              apt-daily.service
+Fri 2027-01-01 14:11:10 CST     49min Thu 2026-12-31 18:46:38 CST      - apt-daily-upgrade.timer      apt-daily-upgrade.service
+Fri 2027-01-01 17:32:55 CST  4h 11min Wed 2026-12-30 13:53:19 CST      - man-db.timer                 man-db.service
+== step 3 done ==
