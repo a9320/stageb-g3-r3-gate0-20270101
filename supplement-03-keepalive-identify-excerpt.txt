@@ -1,0 +1,12 @@
+== excerpt of 03-keepalive-identify.txt (sealed original; unchanged) ==
+2027-01-01T13:21:46+0800
+    308       2 Fri Jan  1 13:21:45 2027 /init
+    309     308 Fri Jan  1 13:21:45 2027 /init
+    310     309 Fri Jan  1 13:21:45 2027 bash /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/_gate0-helper/wsl_step3_keepalive.sh
+    311       2 Fri Jan  1 13:21:45 2027 /bin/login -f
+    364     311 Fri Jan  1 13:21:45 2027 -bash
+    387     310 Fri Jan  1 13:21:45 2027 ps -eo pid,ppid,lstart,args
+-- grep sleep/keepalive --
+    310     309 Fri Jan  1 13:21:45 2027 bash /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/_gate0-helper/wsl_step3_keepalive.sh
+-- systemd running timers/services hint --
+== step 3 done ==
