@@ -1,0 +1,35 @@
+== Gate 0 step 6: new run environment normalization (WSL part) ==
+2027-01-01T13:22:43+0800
+-- proxy stop-state check (§2.2 ③): WSL ss -lntup 18080/18081/18082 --
+no_listener_18080_18081_18082_in_wsl
+-- allowlist_proxy processes --
+no_allowlist_proxy_process
+-- /root/g3-r3 exists? --
+ls: cannot access '/root/g3-r3': No such file or directory
+-- /root/g3-r2 exists? --
+ls: cannot access '/root/g3-r2': No such file or directory
+-- /root/g3 (proxy dir, read-only record) --
+total 32
+drwxr-xr-x  5 root root  4096 Dec 31 22:39 .
+drwx------ 11 root root  4096 Dec 31 19:20 ..
+drwxr-xr-x  2 root root  4096 Dec 31 22:46 __pycache__
+drwxr-xr-x  7 root root  4096 Dec 31 18:27 build-context
+-rwxr-xr-x  1 root root 10499 Dec 31 22:46 g3_allowlist_proxy.py
+drwxr-xr-x  4 root root  4096 Dec 31 18:27 repo
+-- new EV dir (via WSL) --
+total 0
+drwxrwxrwx 1 root root 4096 Jan  1 13:20 .
+drwxrwxrwx 1 root root 4096 Jan  1 13:20 ..
+drwxrwxrwx 1 root root 4096 Jan  1 13:20 00-precheck
+drwxrwxrwx 1 root root 4096 Jan  1 13:20 08-budget
+drwxrwxrwx 1 root root 4096 Jan  1 13:22 _gate0-helper
+-- new EV budget dir --
+total 12
+drwxrwxrwx 1 root root  4096 Jan  1 13:20 .
+drwxrwxrwx 1 root root  4096 Jan  1 13:20 ..
+-rwxrwxrwx 1 root root 10624 Jan  1 13:22 budget_samples.jsonl
+-rwxrwxrwx 1 root root   196 Jan  1 13:22 budget_state.json
+== step 6 (WSL part) done ==
+-- Windows netstat 18080/18081/18082 --
+no_listener_18080_18081_18082_in_windows
+== step 6 done ==
